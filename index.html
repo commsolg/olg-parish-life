@@ -6,44 +6,50 @@
 <title>Parish Life · Vida Parroquial | Our Lady of Guadalupe, Helotes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-<style>html,body{margin:0;padding:0;background:transparent;}body{padding:8px;}</style>
-</head>
-<body>
-<div class="olg-pl" id="olg-parish-life">
-  <div class="olg-pl-frame" tabindex="0" aria-roledescription="carousel" aria-label="Parish Life photos">
-    <div class="olg-pl-blur" aria-hidden="true"></div>
-    <img class="olg-pl-img" alt="" />
-    <div class="olg-pl-missing" aria-hidden="true">Photo coming soon</div>
-    <button class="olg-pl-btn olg-pl-prev" type="button" aria-label="Previous photo">&#8249;</button>
-    <button class="olg-pl-btn olg-pl-next" type="button" aria-label="Next photo">&#8250;</button>
-    <div class="olg-pl-count" aria-hidden="true"></div>
-  </div>
-
-  <div class="olg-pl-caption" aria-live="polite">
-    <p class="olg-pl-week"></p>
-    <h3 class="olg-pl-title"></h3>
-    <p class="olg-pl-text"></p>
-    <p class="olg-pl-es"></p>
-  </div>
-
-  <div class="olg-pl-dots" role="tablist" aria-label="Events"></div>
-</div>
-
 <style>
+  html, body { margin: 0; padding: 0; background: transparent; }
+  body { padding: 8px; }
   .olg-pl {
     --olg-cream: #e9e2d3;
     --olg-charcoal: #3a3e42;
     --olg-tan: #a48868;
-    max-width: 720px;
+    max-width: 1000px;
     margin: 0 auto;
     font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
     color: var(--olg-charcoal);
   }
+  .olg-pl-week {
+    margin: 0 0 18px; text-align: center;
+    font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--olg-tan); font-weight: 600;
+  }
+  .olg-pl-title {
+    margin: 0 0 14px; text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px; font-weight: 400; line-height: 1.25;
+    min-height: 1.25em;
+  }
+  .olg-pl-stage {
+    display: grid;
+    grid-template-columns: 56px 1fr 56px;
+    align-items: center;
+    gap: 14px;
+  }
+  .olg-pl-body {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .olg-pl-caption { transition: opacity 0.3s ease; text-align: center; padding-top: 10px; }
+  .olg-pl-caption.olg-pl-fade { opacity: 0; }
+  .olg-pl-text { margin: 0 0 14px; font-size: 20px; line-height: 1.6; }
+  .olg-pl-es { margin: 0; font-size: 19px; font-style: italic; color: #6b5a48; }
   .olg-pl-frame {
     position: relative;
-    aspect-ratio: 4 / 5;
-    max-height: 80vh;
+    aspect-ratio: 1 / 1;
     width: 100%;
+    max-height: 78vh;
     overflow: hidden;
     border-radius: 14px;
     background: var(--olg-charcoal);
@@ -68,42 +74,22 @@
     display: none; align-items: center; justify-content: center;
     color: var(--olg-cream); font-size: 20px; letter-spacing: 0.05em;
   }
-  .olg-pl-btn {
-    position: absolute; top: 50%; transform: translateY(-50%);
-    width: 52px; height: 52px; border-radius: 50%;
-    border: none; cursor: pointer;
-    background: rgba(233, 226, 211, 0.92); color: var(--olg-charcoal);
-    font-size: 34px; line-height: 1; padding: 0 0 4px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-  }
-  .olg-pl-btn:hover { background: #fff; }
-  .olg-pl-prev { left: 12px; }
-  .olg-pl-next { right: 12px; }
   .olg-pl-count {
     position: absolute; bottom: 12px; right: 14px;
     background: rgba(58, 62, 66, 0.8); color: #fff;
     font-size: 15px; padding: 4px 12px; border-radius: 20px;
   }
-  .olg-pl-caption {
-    padding: 22px 6px 6px;
-    text-align: center;
-    min-height: 270px;
+  .olg-pl-btn {
+    width: 56px; height: 56px;
+    border: none; cursor: pointer;
+    background: transparent; color: var(--olg-charcoal);
+    font-size: 40px; line-height: 1; padding: 0;
   }
-  .olg-pl-week {
-    margin: 0 0 6px;
-    font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--olg-tan); font-weight: 600;
-  }
-  .olg-pl-title {
-    margin: 0 0 10px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 28px; font-weight: 400; line-height: 1.25;
-  }
-  .olg-pl-text { margin: 0 auto 8px; max-width: 600px; font-size: 19px; line-height: 1.6; }
-  .olg-pl-es { margin: 0; font-size: 18px; font-style: italic; color: #6b5a48; }
+  .olg-pl-btn:hover { color: var(--olg-tan); }
+  .olg-pl-mobile-nav { display: none; }
   .olg-pl-dots {
     display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
-    padding: 10px 0 4px;
+    padding: 26px 0 4px;
   }
   .olg-pl-dot {
     border: 1.5px solid var(--olg-tan); background: transparent;
@@ -111,12 +97,56 @@
     font-family: inherit; font-size: 14px; padding: 7px 14px; border-radius: 20px; cursor: pointer;
   }
   .olg-pl-dot[aria-selected="true"] { background: var(--olg-charcoal); border-color: var(--olg-charcoal); color: #fff; }
-  @media (max-width: 520px) {
-    .olg-pl-title { font-size: 24px; }
+
+  /* Phones and narrow screens: photo on top, caption below, arrows under the photo */
+  @media (max-width: 760px) {
+    .olg-pl-title { font-size: 26px; margin-bottom: 16px; }
+    .olg-pl-stage { grid-template-columns: 1fr; }
+    .olg-pl-stage > .olg-pl-btn { display: none; }
+    .olg-pl-body { grid-template-columns: 1fr; gap: 0; }
+    .olg-pl-frame { order: 1; }
+    .olg-pl-mobile-nav {
+      order: 2; display: flex; justify-content: center; align-items: center; gap: 28px;
+      padding: 14px 0 6px;
+    }
+    .olg-pl-caption { order: 3; text-align: center; padding-top: 6px; }
     .olg-pl-text { font-size: 18px; }
-    .olg-pl-btn { width: 46px; height: 46px; font-size: 30px; }
+    .olg-pl-es { font-size: 17px; }
   }
 </style>
+</head>
+<body>
+<div class="olg-pl" id="olg-parish-life">
+  <p class="olg-pl-week"></p>
+
+  <div class="olg-pl-stage">
+    <button class="olg-pl-btn olg-pl-prev" type="button" aria-label="Previous photo">&#8592;</button>
+
+    <div class="olg-pl-body">
+      <div class="olg-pl-caption" aria-live="polite">
+        <h3 class="olg-pl-title"></h3>
+        <p class="olg-pl-text"></p>
+        <p class="olg-pl-es"></p>
+      </div>
+
+      <div class="olg-pl-frame" tabindex="0" aria-roledescription="carousel" aria-label="Parish Life photos">
+        <div class="olg-pl-blur" aria-hidden="true"></div>
+        <img class="olg-pl-img" alt="" />
+        <div class="olg-pl-missing" aria-hidden="true">Photo coming soon</div>
+        <div class="olg-pl-count" aria-hidden="true"></div>
+      </div>
+
+      <div class="olg-pl-mobile-nav">
+        <button class="olg-pl-btn olg-pl-prev" type="button" aria-label="Previous photo">&#8592;</button>
+        <button class="olg-pl-btn olg-pl-next" type="button" aria-label="Next photo">&#8594;</button>
+      </div>
+    </div>
+
+    <button class="olg-pl-btn olg-pl-next" type="button" aria-label="Next photo">&#8594;</button>
+  </div>
+
+  <div class="olg-pl-dots" role="tablist" aria-label="Events"></div>
+</div>
 
 <script>
 (function () {
@@ -128,16 +158,20 @@
   var count = root.querySelector(".olg-pl-count");
   var weekEl = root.querySelector(".olg-pl-week");
   var titleEl = root.querySelector(".olg-pl-title");
+  var captionEl = root.querySelector(".olg-pl-caption");
   var textEl = root.querySelector(".olg-pl-text");
   var esEl = root.querySelector(".olg-pl-es");
   var dotsEl = root.querySelector(".olg-pl-dots");
-  var EVENTS = [], slides = [], dots = [], current = 0;
+  var EVENTS = [], slides = [], dots = [], current = 0, lastEv = -1;
 
   function show(i) {
     if (!slides.length) return;
     current = (i + slides.length) % slides.length;
     var s = slides[current], ev = EVENTS[s.ev];
+    var newEvent = s.ev !== lastEv;
+
     img.classList.add("olg-pl-fade");
+    if (newEvent) captionEl.classList.add("olg-pl-fade");
     setTimeout(function () {
       if (s.src) {
         img.src = s.src; img.style.display = "";
@@ -148,12 +182,15 @@
         blur.style.backgroundImage = "none"; missing.style.display = "flex";
       }
       img.alt = ev.title;
+      titleEl.textContent = ev.title;
+      textEl.textContent = ev.text || "";
+      esEl.textContent = ev.es || "";
+      esEl.style.display = ev.es ? "" : "none";
       img.classList.remove("olg-pl-fade");
-    }, 150);
-    titleEl.textContent = ev.title;
-    textEl.textContent = ev.text || "";
-    esEl.textContent = ev.es || "";
-    esEl.style.display = ev.es ? "" : "none";
+      captionEl.classList.remove("olg-pl-fade");
+    }, 160);
+
+    lastEv = s.ev;
     count.textContent = (current + 1) + " / " + slides.length;
     dots.forEach(function (d, di) { d.setAttribute("aria-selected", di === s.ev ? "true" : "false"); });
     var next = slides[(current + 1) % slides.length];
@@ -163,8 +200,8 @@
   img.addEventListener("error", function () {
     img.style.display = "none"; blur.style.backgroundImage = "none"; missing.style.display = "flex";
   });
-  root.querySelector(".olg-pl-prev").addEventListener("click", function () { show(current - 1); });
-  root.querySelector(".olg-pl-next").addEventListener("click", function () { show(current + 1); });
+  root.querySelectorAll(".olg-pl-prev").forEach(function (b) { b.addEventListener("click", function () { show(current - 1); }); });
+  root.querySelectorAll(".olg-pl-next").forEach(function (b) { b.addEventListener("click", function () { show(current + 1); }); });
   frame.addEventListener("keydown", function (e) {
     if (e.key === "ArrowLeft") show(current - 1);
     if (e.key === "ArrowRight") show(current + 1);
