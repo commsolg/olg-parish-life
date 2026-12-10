@@ -82,7 +82,7 @@
   }
   .olg-pl-dots {
     display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
-    padding: 20px 0 6px;
+    padding: 16px 0 0;
   }
   .olg-pl-dot {
     width: 9px; height: 9px; padding: 0; border-radius: 50%;
@@ -191,6 +191,16 @@
     if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
     startX = null;
   });
+
+  // Tell the eCatholic page how tall the slideshow is, so there's no empty space.
+  function sendHeight() {
+    var h = Math.ceil(root.getBoundingClientRect().height) + 4;
+    try { window.parent.postMessage({ olgParishLifeHeight: h }, "*"); } catch (e) {}
+  }
+  if (window.ResizeObserver) { new ResizeObserver(sendHeight).observe(root); }
+  window.addEventListener("resize", sendHeight);
+  window.addEventListener("load", sendHeight);
+  img.addEventListener("load", sendHeight);
 
   fetch("manifest.json?v=" + Date.now())
     .then(function (r) { return r.json(); })
