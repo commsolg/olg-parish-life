@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parish Life · Vida Parroquial | Our Lady of Guadalupe, Helotes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;padding:0;background:transparent;}body{padding:8px;}</style>
+</head>
+<body>
+<div class="olg-pl" id="olg-parish-life">
+  <div class="olg-pl-frame" tabindex="0" aria-roledescription="carousel" aria-label="Parish Life photos">
+    <div class="olg-pl-blur" aria-hidden="true"></div>
+    <img class="olg-pl-img" alt="" />
+    <div class="olg-pl-missing" aria-hidden="true">Photo coming soon</div>
+    <button class="olg-pl-btn olg-pl-prev" type="button" aria-label="Previous photo">&#8249;</button>
+    <button class="olg-pl-btn olg-pl-next" type="button" aria-label="Next photo">&#8250;</button>
+    <div class="olg-pl-count" aria-hidden="true"></div>
+  </div>
+
+  <div class="olg-pl-caption" aria-live="polite">
+    <p class="olg-pl-week"></p>
+    <h3 class="olg-pl-title"></h3>
+    <p class="olg-pl-text"></p>
+    <p class="olg-pl-es"></p>
+  </div>
+
+  <div class="olg-pl-dots" role="tablist" aria-label="Events"></div>
+</div>
+
+<style>
+  .olg-pl {
+    --olg-cream: #e9e2d3;
+    --olg-charcoal: #3a3e42;
+    --olg-tan: #a48868;
+    max-width: 720px;
+    margin: 0 auto;
+    font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+    color: var(--olg-charcoal);
+  }
+  .olg-pl-frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    max-height: 80vh;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--olg-charcoal);
+    outline: none;
+    touch-action: pan-y;
+  }
+  .olg-pl-frame:focus-visible { box-shadow: 0 0 0 3px var(--olg-tan); }
+  .olg-pl-blur {
+    position: absolute; inset: -30px;
+    background-size: cover; background-position: center;
+    filter: blur(24px) brightness(0.6);
+  }
+  .olg-pl-img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: contain;
+    transition: opacity 0.35s ease;
+  }
+  .olg-pl-img.olg-pl-fade { opacity: 0; }
+  .olg-pl-missing {
+    position: absolute; inset: 0;
+    display: none; align-items: center; justify-content: center;
+    color: var(--olg-cream); font-size: 20px; letter-spacing: 0.05em;
+  }
+  .olg-pl-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 52px; height: 52px; border-radius: 50%;
+    border: none; cursor: pointer;
+    background: rgba(233, 226, 211, 0.92); color: var(--olg-charcoal);
+    font-size: 34px; line-height: 1; padding: 0 0 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+  .olg-pl-btn:hover { background: #fff; }
+  .olg-pl-prev { left: 12px; }
+  .olg-pl-next { right: 12px; }
+  .olg-pl-count {
+    position: absolute; bottom: 12px; right: 14px;
+    background: rgba(58, 62, 66, 0.8); color: #fff;
+    font-size: 15px; padding: 4px 12px; border-radius: 20px;
+  }
+  .olg-pl-caption {
+    padding: 22px 6px 6px;
+    text-align: center;
+    min-height: 270px;
+  }
+  .olg-pl-week {
+    margin: 0 0 6px;
+    font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--olg-tan); font-weight: 600;
+  }
+  .olg-pl-title {
+    margin: 0 0 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px; font-weight: 400; line-height: 1.25;
+  }
+  .olg-pl-text { margin: 0 auto 8px; max-width: 600px; font-size: 19px; line-height: 1.6; }
+  .olg-pl-es { margin: 0; font-size: 18px; font-style: italic; color: #6b5a48; }
+  .olg-pl-dots {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    padding: 10px 0 4px;
+  }
+  .olg-pl-dot {
+    border: 1.5px solid var(--olg-tan); background: transparent;
+    color: var(--olg-charcoal);
+    font-family: inherit; font-size: 14px; padding: 7px 14px; border-radius: 20px; cursor: pointer;
+  }
+  .olg-pl-dot[aria-selected="true"] { background: var(--olg-charcoal); border-color: var(--olg-charcoal); color: #fff; }
+  @media (max-width: 520px) {
+    .olg-pl-title { font-size: 24px; }
+    .olg-pl-text { font-size: 18px; }
+    .olg-pl-btn { width: 46px; height: 46px; font-size: 30px; }
+  }
+</style>
+
+<script>
+(function () {
+  var root = document.getElementById("olg-parish-life");
+  var frame = root.querySelector(".olg-pl-frame");
+  var img = root.querySelector(".olg-pl-img");
+  var blur = root.querySelector(".olg-pl-blur");
+  var missing = root.querySelector(".olg-pl-missing");
+  var count = root.querySelector(".olg-pl-count");
+  var weekEl = root.querySelector(".olg-pl-week");
+  var titleEl = root.querySelector(".olg-pl-title");
+  var textEl = root.querySelector(".olg-pl-text");
+  var esEl = root.querySelector(".olg-pl-es");
+  var dotsEl = root.querySelector(".olg-pl-dots");
+  var EVENTS = [], slides = [], dots = [], current = 0;
+
+  function show(i) {
+    if (!slides.length) return;
+    current = (i + slides.length) % slides.length;
+    var s = slides[current], ev = EVENTS[s.ev];
+    img.classList.add("olg-pl-fade");
+    setTimeout(function () {
+      if (s.src) {
+        img.src = s.src; img.style.display = "";
+        blur.style.backgroundImage = "url('" + s.src + "')";
+        missing.style.display = "none";
+      } else {
+        img.removeAttribute("src"); img.style.display = "none";
+        blur.style.backgroundImage = "none"; missing.style.display = "flex";
+      }
+      img.alt = ev.title;
+      img.classList.remove("olg-pl-fade");
+    }, 150);
+    titleEl.textContent = ev.title;
+    textEl.textContent = ev.text || "";
+    esEl.textContent = ev.es || "";
+    esEl.style.display = ev.es ? "" : "none";
+    count.textContent = (current + 1) + " / " + slides.length;
+    dots.forEach(function (d, di) { d.setAttribute("aria-selected", di === s.ev ? "true" : "false"); });
+    var next = slides[(current + 1) % slides.length];
+    if (next.src) { var pre = new Image(); pre.src = next.src; }
+  }
+
+  img.addEventListener("error", function () {
+    img.style.display = "none"; blur.style.backgroundImage = "none"; missing.style.display = "flex";
+  });
+  root.querySelector(".olg-pl-prev").addEventListener("click", function () { show(current - 1); });
+  root.querySelector(".olg-pl-next").addEventListener("click", function () { show(current + 1); });
+  frame.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+  var startX = null;
+  frame.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  frame.addEventListener("touchend", function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+
+  fetch("manifest.json?v=" + Date.now())
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      weekEl.textContent = data.week || "";
+      EVENTS = data.events || [];
+      EVENTS.forEach(function (ev, ei) {
+        var photos = (ev.photos && ev.photos.length) ? ev.photos : [""];
+        photos.forEach(function (src) { slides.push({ src: src, ev: ei }); });
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "olg-pl-dot"; b.setAttribute("role", "tab");
+        b.textContent = ev.title;
+        b.addEventListener("click", function () {
+          for (var i = 0; i < slides.length; i++) { if (slides[i].ev === ei) { show(i); break; } }
+        });
+        dotsEl.appendChild(b); dots.push(b);
+      });
+      if (!slides.length) { titleEl.textContent = "New photos coming soon!"; return; }
+      show(0);
+    })
+    .catch(function () { titleEl.textContent = "New photos coming soon!"; });
+})();
+</script>
+</body>
+</html>
