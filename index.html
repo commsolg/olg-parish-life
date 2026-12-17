@@ -19,6 +19,11 @@
     font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
     color: var(--ink);
   }
+  .olg-pl-back {
+    display: inline-block; margin: 0 0 14px;
+    font-size: 15px; color: var(--muted); text-decoration: none;
+  }
+  .olg-pl-back:hover { color: var(--ink); }
   .olg-pl-week {
     margin: 0 0 32px;
     font-family: Georgia, "Times New Roman", serif;
@@ -103,6 +108,7 @@
 </head>
 <body>
 <div class="olg-pl" id="olg-parish-life">
+  <a class="olg-pl-back" href="archive.html" style="display:none">&#8592; All past weeks</a>
   <h2 class="olg-pl-week"></h2>
 
   <div class="olg-pl-stage">
@@ -205,8 +211,16 @@
   fetch("manifest.json?v=" + Date.now())
     .then(function (r) { return r.json(); })
     .then(function (data) {
-      weekEl.textContent = data.week || "Parish Life";
-      EVENTS = data.events || [];
+      var weeks = data.weeks || [];
+      var wanted = new URLSearchParams(location.search).get("week");
+      var week = weeks[0];
+      if (wanted) {
+        weeks.forEach(function (w) { if (w.date === wanted) week = w; });
+        root.querySelector(".olg-pl-back").style.display = "inline-block";
+      }
+      if (!week) { weekEl.textContent = "Parish Life"; titleEl.textContent = "New photos coming soon!"; return; }
+      weekEl.textContent = week.title;
+      EVENTS = week.events || [];
       EVENTS.forEach(function (ev, ei) {
         var photos = (ev.photos && ev.photos.length) ? ev.photos : [""];
         photos.forEach(function (src) { slides.push({ src: src, ev: ei }); });
