@@ -86,15 +86,20 @@
     color: var(--muted); font-size: 15px; letter-spacing: 0.08em;
   }
   .olg-pl-dots {
-    display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
-    padding: 16px 0 14px;
+    width: 133px; margin: 0 auto; overflow: hidden;
+    padding: 16px 6px 14px;
+  }
+  .olg-pl-dots-strip {
+    display: flex; gap: 10px; width: max-content;
+    transition: transform 0.35s cubic-bezier(.4,0,.2,1);
   }
   .olg-pl-dot {
-    width: 9px; height: 9px; padding: 0; border-radius: 50%;
+    flex: 0 0 9px; width: 9px; height: 9px; padding: 0; border-radius: 50%;
     border: none; background: var(--line); cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
+    transform: scale(var(--s, 1)); opacity: var(--o, 1);
+    transition: transform 0.35s ease, opacity 0.35s ease, background 0.25s;
   }
-  .olg-pl-dot[aria-selected="true"] { background: var(--ink); transform: scale(1.15); }
+  .olg-pl-dot[aria-selected="true"] { background: var(--ink); }
 
   @media (max-width: 760px) {
     .olg-pl-week { font-size: 30px; margin-bottom: 20px; }
@@ -146,6 +151,7 @@
   var textEl = root.querySelector(".olg-pl-text");
   var esEl = root.querySelector(".olg-pl-es");
   var dotsEl = root.querySelector(".olg-pl-dots");
+  var strip = document.createElement("div"); strip.className = "olg-pl-dots-strip"; dotsEl.appendChild(strip);
   var EVENTS = [], slides = [], dots = [], current = 0, lastEv = -1;
 
   function show(i) {
@@ -175,9 +181,33 @@
     }, 160);
 
     lastEv = s.ev;
-    dots.forEach(function (d, di) { d.setAttribute("aria-selected", di === current ? "true" : "false"); });
+    updateDots();
     var next = slides[(current + 1) % slides.length];
     if (next.src) { var pre = new Image(); pre.src = next.src; }
+  }
+
+  // Instagram-style dots: only ~7 show at a time; the row slides and the edge dots shrink.
+  var WIN = 7, STEP = 19;
+  function updateDots() {
+    var n = dots.length;
+    var start = n <= WIN ? 0 : Math.max(0, Math.min(current - 3, n - WIN));
+    var end = Math.min(n, start + WIN) - 1;
+    var shift = n <= WIN ? ((WIN - n) * STEP) / 2 : -start * STEP;
+    strip.style.transform = "translateX(" + shift + "px)";
+    dots.forEach(function (d, di) {
+      d.setAttribute("aria-selected", di === current ? "true" : "false");
+      var sc = 1, op = 1;
+      if (di < start || di > end) { sc = 0.2; op = 0; }
+      else if (n > WIN) {
+        if (start > 0 && di === start) sc = 0.45;
+        else if (start > 0 && di === start + 1) sc = 0.7;
+        if (end < n - 1 && di === end) sc = 0.45;
+        else if (end < n - 1 && di === end - 1) sc = 0.7;
+      }
+      if (di === current) sc = Math.max(sc, 1.2);
+      d.style.setProperty("--s", sc); d.style.setProperty("--o", op);
+      d.tabIndex = (di < start || di > end) ? -1 : 0;
+    });
   }
 
   img.addEventListener("error", function () {
@@ -230,7 +260,7 @@
         d.type = "button"; d.className = "olg-pl-dot"; d.setAttribute("role", "tab");
         d.setAttribute("aria-label", "Photo " + (si + 1) + ": " + EVENTS[s.ev].title);
         d.addEventListener("click", function () { show(si); });
-        dotsEl.appendChild(d); dots.push(d);
+        strip.appendChild(d); dots.push(d);
       });
       if (!slides.length) { titleEl.textContent = "New photos coming soon!"; return; }
       show(0);
